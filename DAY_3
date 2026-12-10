@@ -182,9 +182,9 @@ class main{
       int sum = 0;
       int d;
       while(n!=0){
-          d = n%10;//345%10=4
-          sum = sum*10 + d;//sum = 0*10+4 = 5
-          n = n/10;//345/10=34
+          d = n%10;//3%10=3
+          sum = sum*10 + d;//sum = 54*10+3 = 543
+          n = n/10;//3/10=0
       } 
       System.out.print(sum);
       
