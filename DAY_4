@@ -1,0 +1,244 @@
+1.COUNT THE NUMBER OF PRIME DIGIT IN A NUMBER:
+import java.util.*;
+public class Main{
+ public static void main(String[] args){
+   Scanner sc = new Scanner(System.in);
+   int count = 0;
+   int n = sc.nextInt();
+   while( n!= 0)
+   {
+       int d = n%10;
+       if(d==2||d==3||d==5||d==7)
+       {
+           count++;
+       }
+       n = n/10;
+   }
+   System.out.println(count);
+ }
+}
+
+2.PRIME NUMBER:
+import java.util.*:
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int count =0;
+	    if(n<=1){
+	        return;
+	    }
+	    for(int i = 2;i<=n/2;i++){
+	        if(n%i==0){
+	            count++;
+	        }
+	    }
+	    System.out.println(count);
+	    if(count == 2){
+	        System.out.print("Prime Number");
+	    }
+	}
+}
+
+3.PRIME NUMBER WITH STARTING AND ENDING RANGE(TCS):
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int s = sc.nextInt();
+	    int e = sc.nextInt();
+	    while(s<=1)
+	    s = s + 1;
+	    for(int j = s;j<=e;j++){
+	        int count =0;
+	        for(int i=2;i<=j/2;i++){
+	            if(j%i==0){
+	                count++;
+	                break;
+	            }
+	        }
+	        if(count == 0){
+	        System.out.println(j + " ");
+	        }
+	    }
+	}
+}
+4,5.
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int sum;
+	    while(n!=0){
+	        for(int i = 1;i < n;i++){
+	            sum = 0;
+	            if(n%i==0){
+	                sum+=i;
+	            }
+	        }
+	  }  
+	   if(sum == n){
+	        System.out.print(n + " Perfect Number");
+	    }
+	    else{
+	        System.out.print(n + " Not a Perfect Number");
+	    }
+		
+	}
+}
+
+
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int temp = n,c = 0,sum = 0,d;
+	    while(n!=0){
+	        n = n/10;
+	        c++;
+	    }
+	    n = temp;
+	    while(n!=0)
+	    {
+	        d = n % 10;
+	        sum = sum + (int)Math.pow(d,c);
+	        n = n/10;
+	    }
+	     if (sum == temp){
+	        System.out.print(n + " is a armstrong number ");
+	    }
+	    else{
+	        System.out.print(n +" is not a armstrong number");
+	    }
+    
+}  
+
+6.base 3&1:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int col,row;
+	    for(row = 0;row<n;row++,System.out.println()){
+	        for(col = 0;col < n-row-1;col++)
+	            System.out.print(" ");
+	        for(col = 0;col<n;col++)
+	            System.out.print("*");
+	        
+	    }
+	}  
+}
+
+    *****
+   *****
+  *****
+ *****
+*****	    
+	    
+7.base 2&1:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int col,row;
+	    for(row = 0;row<n;row++,System.out.println()){
+	        for(col = 0;col<=row-1;col++)
+	            System.out.print(" ");
+	        for(col = 0;col<n;col++)
+	            System.out.print("*");
+	        
+	    }
+	}  
+}
+*****
+ *****
+  *****
+   *****
+    *****    
+8.base 3:2:3:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int col,row;
+	    for(row = 0;row<n;row++,System.out.println()){
+	        for(col = 0;col<n-row;col++)
+	            System.out.print("*");
+	        for(col = 0;col<=row-1;col++)
+	            System.out.print(" ");
+	        for(col = 0;col<n-row;col++)
+	            System.out.print("*");
+	    }
+	}  
+}
+
+**********
+**** ****
+***  ***
+**   **
+*    *
+
+9.base 2:3:2:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int col,row;
+	    for(row = 0;row<n;row++,System.out.println()){
+	        for(col = 0;col<=row;col++)
+	            System.out.print("*");
+	        for(col = 0;col<n-row-1;col++)
+	            System.out.print(" ");
+	        for(col = 0;col<=row;col++)
+	            System.out.print("*");
+	    }
+	}  
+}
+*    *
+**   **
+***  ***
+**** ****
+**********
+10.HALF DIAMAND:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int col,row;
+	    for(row = 0;row<n-1;row++,System.out.println()){
+	        for(col = 0;col<=row;col++)
+	            System.out.print("*");
+	    }
+	    for(row = 0;row<n;row++,System.out.println()){
+	        for(col = 0;col<n-row;col++)
+	            System.out.print("*");
+	    }
+	}  
+}
+
+*
+**
+***
+****
+*****
+****
+***
+**
+*
