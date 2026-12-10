@@ -523,3 +523,32 @@ public class Main
 	}  
 }
 }
+15.STRONG NUMBER:
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc =new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int sum = 0,d;
+	    int fact;
+	    int x = n;
+	    while(n!=0)
+	    {
+	        d = n % 10;
+	        fact = 1;
+	        for(int i =1;i<=d;i++){
+	            fact = fact*i;
+	        }
+	        sum = sum + fact;
+	        n = n/10;
+	    }
+	     if (x>0 && sum == x){
+	        System.out.print(x + " is a Strong Number ");
+	    }
+	    else{
+	        System.out.print(x +" is not a Strong Number");
+	    }
+	}
+    
+}  
