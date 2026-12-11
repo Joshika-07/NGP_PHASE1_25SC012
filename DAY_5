@@ -1,0 +1,343 @@
+1.SHAPE PATTERN(SQUARE):
+*****
+*   *
+*   *
+*   *
+*****
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int col,row;
+        for(row = 0;row<n;row++,System.out.println()){
+            for(col=0;col<n;col++){
+                if(row == 0 || row == n-1||col ==0 || col == n-1){
+                    System.out.print("*");
+                }
+                else{
+                    System.out.print(" ");
+                }
+            }
+        }
+    }
+}
+2.CROSS PATTERN:
+ *      *
+   *   *
+     *
+    *  * 
+  *      *
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int col,row;
+        for(row = 0;row<n;row++,System.out.println()){
+            for(col=0;col<n;col++){
+                if(row == col || row==n-col-1){      // OR if(row == col || row+col == n-1)
+                    System.out.print("*");
+                }
+                else{
+                    System.out.print(" ");
+                }
+            }
+        }
+    }
+}
+3.NUMBER PATTERN:
+0101
+1010
+0101
+1010
+
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int col,row;
+        int result =0;
+        for(row = 0;row<n;row++,System.out.println()){
+            for(col=0;col<n;col++){
+                result = row + col;
+                if(result%2==0){
+                    System.out.print("0");
+                }
+                else{
+                    System.out.print("1");
+                }
+            }
+        }
+    }
+}
+
+
+
+DATA STRUCTURES CONCEPTS:
+DATA STRUCTURES:
+• When memory is allocated continuously, the memory blocks are 
+organized in a systematic manner. 
+• Data from the program is stored in the main memory (RAM). To store 
+and access this data efficiently, it must be arranged in an organized way.  
+• The method of organizing and managing data in memory is called a Data 
+Structure. 
+DEFINITION: 
+A Data Structure is a way of organizing, storing, and managing data in memory 
+so that it can be accessed and modified efficiently. 
+
+ARRAY:
+The most basic and widely used data structure is the Array. 
+What is an Array? 
+An array is a collection of elements of the same data type stored in 
+contiguous memory locations.
+
+SCALAR VARIABLE:
+A scalar variable can store only one value. 
+int n; 
+float f; 
+double x; 
+char ch; 
+Variable Stores 
+n 
+f 
+x 
+One integer 
+One float 
+One double 
+Variable Stores 
+ch 
+Array 
+int a[]=new int[5]; 
+One character 
+Stores 5 integer values using a single variable name.
+
+ADVANTAGES OF ARRAY: 
+1. Stores multiple values using one variable name.  
+2. Memory is allocated continuously.  
+3. Easy access using index values.  
+4. Reduces the number of variables.  
+SYNTAX: 
+datatype arrayname[]=new datatype[];
+
+4.GETTING A ARRAY INPUT AND PRINTING IT:
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int arr[]  = new int[n];
+        for(int i = 0;i<n;i++)
+        arr[i] = sc.nextInt();
+        for(int i = 0;i<n;i++)
+        System.out.print(arr[i] + " ");
+    }
+}
+5.SUM OF ARRAY:
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int sum =0;
+        int arr[]  = new int[n];
+        for(int i = 0;i<n;i++){
+        arr[i] = sc.nextInt();
+        }
+        for(int i = 0;i<n;i++){
+        sum = sum + arr[i];
+        }
+        System.out.print(sum);
+        
+       
+    }
+}
+(OR)
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int sum =0;
+        int arr[]  = new int[n];
+        for(int i = 0;i<n;i++){
+        arr[i] = sc.nextInt();
+        sum = sum + arr[i];
+        }
+        System.out.print("Sum of Array Elements:" + sum);
+        
+       
+    }
+}
+6.ODD AND EVEN COUNT IN ARRAY:
+import java.util.*;
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n =sc.nextInt();
+        int sum =0;
+        int odd = 0,even = 0;
+        int arr[]  = new int[n];
+        for(int i = 0;i<n;i++){
+        arr[i] = sc.nextInt();
+        if(arr[i]%2==0){
+            even++;
+        }
+        else{
+            odd++;
+        }
+        }
+        System.out.println("Odd Count:" + odd);
+        System.out.println("Even count:" + even);
+    }
+}
+7.SWAPPING TWO NUMBERS:
+USING X-OR OPERATOR:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int a =sc.nextInt();
+		int b =sc.nextInt();
+		System.out.println("Before swapping:");
+		System.out.println("A:" + a);
+		System.out.println("B:" + b);
+		a = a^b;
+		b = a^b;
+		a = a^b;
+		System.out.println("After swapping:");
+		System.out.println("A:" + a);
+		System.out.println("B:" + b);
+	}
+}
+USING A THIRD VARIABLE:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int a =sc.nextInt();
+		int b =sc.nextInt();
+		int temp;
+		System.out.println("Before swapping:");
+		System.out.println("A:" + a);
+		System.out.println("B:" + b);
+		temp = a;
+		a = b;
+	    b = temp;
+		System.out.println("After swapping:");
+		System.out.println("A:" + a);
+		System.out.println("B:" + b);
+	}
+}
+USING ARITHMETIC OPERATOR:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int a =sc.nextInt();
+		int b =sc.nextInt();
+		System.out.println("Before swapping:");
+		System.out.println("A:" + a);
+		System.out.println("B:" + b);
+		a = a + b;
+		b = a - b;
+	  a = a - b;
+		System.out.println("After swapping:");
+		System.out.println("A:" + a);
+		System.out.println("B:" + b);
+	}
+}
+8.DELOITTE PROBLEM:
+SHOULD BY DIVISIBLE BY 3 AND A EVEN NUMBER, SUM THE ELEMENTS AND CALCULATE THE AVERAGE:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n =sc.nextInt();
+		int arr[] =new int[n];
+		int count = 0,sum = 0;
+	    for(int i = 0;i< n;i++){
+	        arr[i] = sc.nextInt();
+	    }
+	    for(int i = n-1;i>=0;i--){
+	       if(arr[i]%3==0 && arr[i]%2==0){
+	           sum = sum + arr[i];
+	           count++;
+	       }
+	    }
+	    System.out.println("Count : " + count);
+	    System.out.println("Sum : " + sum);
+	    float average = sum / count;
+	    System.out.printf("Avearge : %.2f",average);
+	}
+}
+9.REVERSING THE ARRAY:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n =sc.nextInt();
+		int arr[] =new int[n];
+	    for(int i = 0;i< n;i++){
+	        arr[i] = sc.nextInt();
+	        System.out.print(arr[i] + " ");
+	    }
+	    System.out.println();
+	    for(int i = n-1;i>=0;i--){
+	        System.out.print(arr[i] + " ");
+	    }
+	}
+}
+10.REVERSIING THE ARRAY WITH STARTING AND ENDING:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n =sc.nextInt();
+		int arr[] =new int[n];
+	    for(int i = 0;i< n;i++){
+	        arr[i] = sc.nextInt();
+	    }
+	    int s = 0;
+	    int e = n-1;
+	    while(s<e){
+	        int temp = 0;
+	        temp = arr[s];
+	        arr[s] = arr[e];
+	        arr[e] = temp;
+	        s++;
+	        e--;
+	    }
+	    for(int i = 0;i<n ;i++){
+	        System.out.print(arr[i] + " ");
+	    }
+	}
+}
+11.SEARCHING ELEMENT:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n =sc.nextInt();
+		int arr[] =new int[n];
+		for(int i = 0; i< n; i++) {
+			arr[i] = sc.nextInt();
+		}
+		int key = sc.nextInt();
+		int flag = 0;
+		for(int i =0; i<n; i++) {
+			if(arr[i]==key) {
+				flag++;
+			}
+		}
+		System.out.println(flag);
+		if(flag!=0) {
+			System.out.println("Element Found " + key);
+		}
+		else {
+			System.out.println("Element Not Found");
+		}
+
+	}
+}
