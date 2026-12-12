@@ -169,3 +169,65 @@ class Main {
 		
 	}
 }
+9.ADDING TWO NUMBERS GETTING THE PAIR:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        // Read input
+        int n = sc.nextInt();
+        int arr[] = new int[n];
+        int i;
+        int l=0,r=n;
+        for(i = 0;i<n;i++){
+            arr[i] = sc.nextInt();
+        }
+        int sum = sc.nextInt();
+        if(sum==0)
+        return;
+        for(i = 1;i<n;i++){
+            if(l<r)
+            l++;
+            else if(l>r)
+            r--;
+        }
+        if(l+r==sum)
+        System.out.print("Yes! The pair has been found.");
+        else
+        System.out.print("No! Such a pair does not exist.");
+        sc.close();
+    }
+}
+10.MATRIX INSIGHT'S-ROWS & COLUMNS(SUM OF ROWS AND SUM OF COLUMNS):
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        int arr[][] = new int[r][c];
+        for(int i = 0;i<r;i++,System.out.println()){
+            for(int j = 0;j<c;j++){
+                   arr[i][j] = sc.nextInt();
+            }
+        }
+        System.out.print("Row sums: ");
+        for(int i = 0;i<r;i++){
+            int sum1 = 0;
+            for(int j = 0;j<c;j++){
+                   sum1 = sum1 + arr[i][j];
+            }
+            System.out.print(sum1 + " ");
+        }
+        System.out.println();
+        System.out.print("Column sums: ");
+        for(int j=0;j<c;j++){
+            int sum2 = 0;
+            for(int i=0;i<r;i++){
+            sum2 = sum2 + arr[i][j];
+            }
+            System.out.print(sum2 + " ");
+        }
+    }
+}
