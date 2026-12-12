@@ -54,3 +54,53 @@ INPUT:
 2 2 1
 OUTPUT:
 1
+3.BEST TIME TO BUY AND SELL STOCKS:
+class Solution {
+    public int maxProfit(int[] prices) {
+        int p=0,mp=0,cp;
+        cp= Integer.MAX_VALUE;
+        for(int i = 0;i<prices.length;i++){
+            if(prices[i]<cp)
+            cp = prices[i];
+            else
+            p = prices[i] - cp;
+            if(p>mp)
+            mp=p;
+        }
+          return mp;
+    }
+}
+INPUT:
+[7,1,5,3,6,4]
+OUTPUT:
+5
+4.REMOVE DUPLICATES FROM SORTED ARRAY:
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int j=1,i;
+        for(i =1;i<nums.length;i++){
+            if(nums[i]>nums[i-1]){
+                nums[j] = nums[i];
+                j++;
+            }
+        }
+        return j;
+    }
+}
+INPUT:
+1,2,3,1,3,4,5
+OUTPUT:
+1,2,3,4,5
+5.RUNNING SUM OF 1D ARRAY:
+class Solution {
+    public int[] runningSum(int[] nums) {
+        for(int i = 1;i<nums.length;i++){
+            nums[i] = nums[i-1] + nums[i];
+        }
+        return nums;
+    }
+}
+INPUT:
+0 1 2 3 4
+OUTPUT:
+0 1 3 6 10
