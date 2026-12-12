@@ -1,0 +1,56 @@
+1.MAXIMUM ELEMENT IN A ARRAY:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int arr[] = new int[n];
+		for(int i = 0; i<n; i++) {
+			arr[i] = sc.nextInt();
+		}
+		int max = arr[0];
+		for(int i = 0;i < n; i++) {
+			if(arr[i] > max) {
+			   max = arr[i];
+			}
+		}
+		System.out.print(max);
+	}
+}
+2.MISSING NUMBER: //268
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int arr[] = new int[n-1];
+		int  t = 0;
+		for(int i = 0; i<n-1; i++) {
+			arr[i] = sc.nextInt();
+			t = t + arr[i];
+		}
+		int sum = 0;
+		sum = n*(n+1)/2;      //sum of n natural number
+	    int missing = sum - t;
+	    System.out.print(missing + " ");
+	}
+}
+INPUT:
+5
+1 2 4 5
+OUTPUT:
+3
+3.SINGLE NUMBER:    //136
+class Solution {
+    public int singleNumber(int[] nums) {
+        int ans = 0;
+        for(int i = 0;i<nums.length;i++)
+            ans = ans^nums[i];
+            return ans;
+        
+    }
+}
+INPUT:
+2 2 1
+OUTPUT:
+1
