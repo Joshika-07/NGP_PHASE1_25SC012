@@ -247,6 +247,22 @@ public class Main {
         System.out.println("Longest word: " + longest);
     }
 }
+(OR)
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        String longest = "";
+        String[] words = s.split(" ");
+        for(String word:words){
+            if(word.length()>longest.length()){
+                longest = word;
+            }
+        }
+        System.out.print(longest);
+    }
+}
 13.REVERSE THE STRING WITHOUT CHANGING THEIR ORDER:
 import java.util.*;
 public class Main {
@@ -307,6 +323,19 @@ class Solution {
        return false; 
     }
 }
+17.POWER OF FOUR:
+class Solution {
+    public boolean isPowerOfFour(int n) {
+        if(n<1)
+        return false;
+        while(n%4==0)
+        n = n/4;
+        if(n==1)
+        return true;
+        else
+        return false;
+    }
+}
 18.APPENDING TWO STRINGS USING STRINGBUILER:
 import java.util.*;
 public class Main {
@@ -343,4 +372,39 @@ public class Main {
 		sc1.deleteCharAt(s);
 		System.out.print(sc1);
 	}
+}
+21.LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS:
+class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int max = 0;
+        int start = 0;
+        for(int i = 0;i<s.length();i++){
+            int index = s.indexOf(s.charAt(i),start);
+            if(index < i){
+                start = index + 1;
+            }
+            max = Math.max(max,i-start+1);
+        }
+        return max;
+    }
+}
+22.ADD DIGITS:
+class Solution {
+    public int addDigits(int num) {
+        if(num==0)
+        return num;
+        int d,sum=0;
+        if(num<10)
+        return num;
+        while(num>=10){
+            sum =0;
+            while(num>0){
+            d = num % 10;
+            sum = sum + d;
+            num = num/10;
+            }
+            num = sum;
+        }
+        return sum;
+    }
 }
