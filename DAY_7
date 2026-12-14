@@ -161,4 +161,75 @@ class Main {
 		System.out.print(reverse);
 	}
 }
-8.
+8.UNIQUE CHARACTERS(OR)FREQUENCY OF CHARACTER:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine();
+		int arr[] = new int[256];
+		for(char ch : s.toCharArray())
+		{
+		    arr[ch]++;
+		}
+		for(int i = 0;i<256;i++)
+		{
+		    if(arr[i]==1)
+		    System.out.print((char)(i));
+		}
+	}
+}
+9.ONLY THE DUPLICATE ELEMENTS:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine();
+		int arr[] = new int[256];
+		for(char ch : s.toCharArray())
+		{
+		    arr[ch]++;
+		}
+		for(int i = 0;i<256;i++)
+		{
+		    if(arr[i]>1)                     //(arr[i]>=2) //SPECIFIC == NO
+		    System.out.print((char)(i));
+		}
+	}
+}
+10.FREQUENCY OF EACH CHARACTERS:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine();
+		int arr[] = new int[256];
+		for(char ch : s.toCharArray())
+		{
+		    arr[ch]++;
+		}
+		for(int i = 0;i<256;i++)
+		{
+		    if(arr[i]>0)
+		    System.out.println((char)(i) + ":" + arr[i] + " ");
+		}
+	}
+}
+11.TO CHECK WHETHER IT IS PALINDROME OR NOT:
+import java.util.*;
+class Main {
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String s = sc.nextLine();              //TO IGNORE CASE ,CONVERT IT TO LOWERCASE OR UPPERCASE
+		String reverse = "";
+		for(char ch : s.toCharArray())
+		{
+		    reverse = ch + reverse;
+		}
+		System.out.println(reverse);
+		if(s.equals(reverse))
+		System.out.print("The String is palindrome");
+		else
+		System.out.print("The String is not a palindrome");
+	}
+}
