@@ -233,3 +233,114 @@ class Main {
 		System.out.print("The String is not a palindrome");
 	}
 }
+12.TO CHECK WHICH STRING IS LONGER:
+public class Main {
+    public static void main(String[] args) {
+        String str = "Java is a fun programming language";
+        String[] words = str.split(" ");
+        String longest = "";
+        for (int i = 0; i < words.length; i++) {
+            if (words[i].length() > longest.length()) {
+                longest = words[i];
+            }
+        }
+        System.out.println("Longest word: " + longest);
+    }
+}
+13.REVERSE THE STRING WITHOUT CHANGING THEIR ORDER:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String str = sc.nextLine();
+        String result = "";
+        String b[] = str.split(" ");
+        for(String w : b){
+             String reverse = "";
+             for(char ch : w.toCharArray())
+             reverse = ch + reverse;
+             result = result + reverse + " ";
+        }
+        System.out.print(result.trim());
+    }
+}
+14.EVEN:/2 ODD:(-1) COUNT THE NO OF STEPS TAKEN TO OBTAIN 0:
+class Solution {
+    public int numberOfSteps(int num) {
+        int count = 0;
+    while(num!=0){
+        if(num%2==0){
+            num = num/2;
+            count++;
+        }
+        else{
+            num = num - 1;
+            count++;
+        }
+     }
+     return count;
+    }
+}
+15.POWER OF TWO:
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+        if(n<1)
+        return false;
+        while(n%2==0)
+            n = n/2;
+            if(n==1)
+            return true;
+            else
+                return false;
+    }
+}
+16.POWER OF THREE:
+class Solution {
+    public boolean isPowerOfThree(int n) {
+       if(n<1)
+       return false;
+       while(n%3==0)
+       n=n/3;
+       if(n==1)
+       return true;
+       else
+       return false; 
+    }
+}
+18.APPENDING TWO STRINGS USING STRINGBUILER:
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String str1 = sc.nextLine();
+        String str2 = sc.nextLine();
+        StringBuilder sc1 = new StringBuilder(str1);
+        sc1.append(str2);
+        System.out.print(sc1);
+    }
+}
+19.DELETE STRING:
+import java.util.*;
+public class Main {
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String str = sc.nextLine();
+        int s = sc.nextInt();
+        int e = sc.nextInt();
+		StringBuilder sc1 = new StringBuilder(str);
+		sc1.delete(s,e);
+		System.out.print(sc1);
+	}
+}
+20.DELETE A SPECIFIC CHARACTER IN A STRING:
+import java.util.*;
+public class Main {
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String str = sc.nextLine();
+        int s = sc.nextInt();
+		StringBuilder sc1 = new StringBuilder(str);
+		sc1.deleteCharAt(s);
+		System.out.print(sc1);
+	}
+}
