@@ -118,7 +118,6 @@ public class Main {
 }
 6.HEAP SORT:
 import java.util.*;
-
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -149,6 +148,27 @@ public class Main {
             arr[i] = arr[max];
             arr[max] = t;
             heap(arr,n,max);
+        }
+    }
+}
+7,INVINCIBLE NUMBER:
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int c =0;
+        for(int i = 2;i<=n/2;i++){
+            if(n%i==0){
+                c++;
+            }
+        }
+        if(c==0&&n>1){
+            System.out.print(n + " is  an Invincible Number.");
+        }
+        else{
+            System.out.print(n + " is not an Invincible Number.");
         }
     }
 }
