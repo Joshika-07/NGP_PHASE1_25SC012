@@ -221,3 +221,89 @@ class Main {
 	    obj.ps(n);
 	}
 }
+12.ATM TRANSACTION SYSTEM:
+import java.util.*;
+class ATM{
+    long accountNumber;
+    int pin;
+    double balance;
+    ATM(long accountNumber,int pin,double balance){
+        this.accountNumber = accountNumber;
+        this.pin = pin;
+        this.balance = balance;
+    }
+    void withdraw(int enteredPin,double amount){
+        System.out.println("Account Number: " + accountNumber);
+        if(enteredPin == pin){
+            System.out.println("PIN Validation: Successful");
+            if(amount<=balance){
+                balance = balance - amount;
+                System.out.println("Withdrawal Successful!");
+                System.out.println("Withdrawn Amount: " + amount);
+            }
+            else{
+                System.out.println("Insufficient Balance!");
+            }
+        }
+        else{
+            System.out.println("PIN Validation: Failed");
+            System.out.println("Invalid PIN!");
+            System.out.println("Transaction Denied.");
+        }
+        System.out.println("Available Balance: " + balance);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long accountNumber = sc.nextLong();
+        int pin = sc.nextInt();
+        double balance = sc.nextDouble();
+        int enteredPin = sc.nextInt();
+        double amount = sc.nextDouble();
+        ATM atm = new ATM(accountNumber,pin,balance);
+        atm.withdraw(enteredPin,amount);
+        sc.close();
+    }
+}
+13.MOVIE TICKET BOOKING SYSTEM:
+import java.util.*;
+class Movie{
+    String moviename;
+    double ticketprice;
+    int availableseats;
+
+Movie(String name,double price,int seats){
+       this.moviename = name;
+       ticketprice = price;
+       availableseats = seats;
+}
+void bookTickets(int tickets){
+if(tickets<=availableseats){
+    double total = tickets*ticketprice;
+    System.out.println("Movie Name: " + moviename);
+    availableseats = availableseats - tickets;
+    System.out.println("Booking Successful!");
+    System.out.println("Total Ticket Cost: " +total);
+    System.out.println("Available Seats: " + availableseats);
+}
+else{
+    System.out.println("Movie Name: " + moviename);
+    System.out.println("Booking Failed!");
+    System.out.println("Insufficient Seats Available.");
+    System.out.println("Available Seats: " + availableseats);
+}
+}
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        double price = sc.nextDouble();
+        int seats = sc.nextInt();
+        int tickets = sc.nextInt();
+        Movie m = new Movie(name,price,seats);
+        m.bookTickets(tickets);
+        sc.close();
+    }
+}
