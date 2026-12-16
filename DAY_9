@@ -124,3 +124,56 @@ class Main {
 		obj.display();
 	}
 }
+8.STUDENT DETAILS USING CONSTRUCTOR:
+import java.util.*;
+class Student{
+    String name;
+    int rollno;
+    float mark;
+    Student(String n,int r,float m){
+        this.name = n;
+        this.rollno = r;
+        this.mark = m;
+    }
+    void display(){
+         System.out.println("Name: " + name + " Roll Number: " + rollno + " Marks: " + mark);
+    }
+    public static void main(String[]args){
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        sc.nextLine();
+        for(int i = 0;i<num;i++){
+        String n = sc.next();
+        int r = sc.nextInt();
+        float m = sc.nextFloat();
+        Student obj = new Student(n,r,m);
+        obj.display();
+        }
+    }
+}
+9.EMPLOYEE DETAILS USING CLASS AND OBJECT:
+import java.util.*;
+class Employee{
+    int employeeid;
+    String name;
+    double salary;
+    Employee(int id,String n,double s){
+        this.employeeid = id;
+        this.name = n;
+        this.salary = s;
+    }
+    void display(){
+        System.out.println("Employee ID: " + employeeid);
+        System.out.println("Employee Name: " + name);
+        System.out.println("Salary: " + salary);
+    }
+public static void main(String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int id = sc.nextInt();
+    sc.nextLine();
+    String n = sc.nextLine();
+    double s = sc.nextDouble();
+    Employee obj = new Employee(id,n,s);
+    obj.display();
+}
+}
