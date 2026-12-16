@@ -106,3 +106,21 @@ class Main {
 		obj.display();
 	}
 }
+7.SQUARE AND CUBE OF A NUMBER:
+import java.util.*;
+class Main {
+	int num;
+	Main(int n) {
+	    this.num = n;
+	}
+	void display(){
+	    System.out.println("Square: " + (num*num));
+	    System.out.println("Cube: " + (num*num*num));
+	}
+	public static void main (String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+		Main obj = new Main(n);
+		obj.display();
+	}
+}
