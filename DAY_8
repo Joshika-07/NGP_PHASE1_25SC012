@@ -151,9 +151,8 @@ public class Main {
         }
     }
 }
-7,INVINCIBLE NUMBER:
+7.INVINCIBLE NUMBER:
 import java.util.*;
-
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
