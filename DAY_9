@@ -177,3 +177,47 @@ public static void main(String[] args) {
     obj.display();
 }
 }
+10.PERFECT NUMBER USING CONSTRUCTOR:
+import java.util.*;
+class Main {
+	void ps(){
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    int x = 0;
+	    for(int i =1;i<n/2;i++){
+	        if(i*i==n){
+	            x = 1;
+	            System.out.print("Perfect Square");
+	            break;
+	        }
+	    }
+	    if(x==0)
+	    System.out.print("Not a Perfect Square");
+	}
+	public static void main (String[] args) {
+	    Main obj = new Main();
+	    obj.ps();
+	}
+}
+11.PERFECT CUBE:
+import java.util.*;
+class Main {
+	void ps(int n){
+	    int x = 0;
+	    for(int i =1;i<n/2;i++){
+	        if(i*i*i==n){
+	            x = 1;
+	            System.out.print("Perfect Cube");
+	            break;
+	        }
+	    }
+	    if(x==0)
+	    System.out.print("Not a Perfect Cube");
+	}
+	public static void main (String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    int n = sc.nextInt();
+	    Main obj = new Main();
+	    obj.ps(n);
+	}
+}
