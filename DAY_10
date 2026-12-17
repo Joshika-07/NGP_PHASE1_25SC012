@@ -19,3 +19,245 @@ class Main{
         f.gen1();
     }
 }
+2.MULTILEVEL INHERITANCE:
+import java.util.*;
+class Grandfather{
+    void gen1(){
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather{
+    void gen2(){
+        System.out.println("Gold");
+    }
+}
+class Son extends Father{
+    void gen3(){
+        System.out.println("Diamond");
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        System.out.println("Multilevel Inheritance:");
+        Son s = new Son();
+        System.out.println("Son Properties:");
+        s.gen3();
+        s.gen2();
+        s.gen1();
+        System.out.println("Father Properties:");
+        Father f = new Father();
+        f.gen1();
+        f.gen2();
+        System.out.println("Grandfather Properties:");
+        Grandfather g = new Grandfather();
+        g.gen1();
+        
+    }
+}
+3.HIERARCHICAL INHERITANCE:
+import java.util.*;
+class Father{
+    void gen1(){
+        System.out.println("Gold");
+    }
+}
+class Son extends Father{
+    void gen21(){
+        System.out.println("Diamond");
+    }
+}
+class Daughter extends Father{
+    void gen22(){
+        System.out.println("Platinum");
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        System.out.println("Hierarchical Inheritance:");
+        System.out.println("Father Properties:");
+        Father f = new Father();
+        f.gen1();
+        Son s = new Son();
+        System.out.println("Son Properties:");
+        s.gen1();
+        s.gen21();
+        System.out.println("Daughter Properties:");
+        Daughter d = new Daughter();
+        d.gen1();
+        d.gen22();
+        
+    }
+}
+4.HYBRID INHERITANCE:
+import java.util.*;
+class Grandfather{
+    void gen1(){
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather{
+    void gen2(){
+        System.out.println("Gold");
+    }
+}
+class Son extends Father{
+    void gen3(){
+        System.out.println("Diamond");
+    }
+}
+class Mother extends Father{
+    void gen21(){
+        System.out.println("Cash");
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        System.out.println("Hybrid Inheritance:");
+        System.out.println("Grandfather Properties:");
+        Grandfather g = new Grandfather();
+        g.gen1();
+        System.out.println("Father Properties:");
+        Father f = new Father();
+        f.gen1();
+        f.gen2();
+        Son s = new Son();
+        System.out.println("Son Properties:");
+        s.gen1();
+        s.gen2();
+        s.gen3();
+        System.out.println("Mother Properties:");
+        Mother m = new Mother();
+        m.gen2();
+        m.gen21();
+        m.gen1();
+        
+    }
+}
+5.FINAL CLASS:
+import java.util.*;
+final class Grandfather{
+    void gen1(){
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather{
+    void gen2(){
+        System.out.println("Gold");
+    }
+}
+class Son extends Father{
+    void gen3(){
+        System.out.println("Diamond");
+    }
+}
+class Mother extends Father{
+    void gen21(){
+        System.out.println("Cash");
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        System.out.println("Hybrid Inheritance:");
+        System.out.println("Grandfather Properties:");
+        Grandfather g = new Grandfather();
+        g.gen1();
+        System.out.println("Father Properties:");
+        Father f = new Father();
+        f.gen1();
+        f.gen2();
+        Son s = new Son();
+        System.out.println("Son Properties:");
+        s.gen1();
+        s.gen2();
+        s.gen3();
+        System.out.println("Mother Properties:");
+        Mother m = new Mother();
+        m.gen2();
+        m.gen21();
+        m.gen1();
+        
+    }
+} 
+OUTPUT:
+error: cannot inherit from final Grandfather
+class Father extends Grandfather{
+6.FINAL METHOD:
+import java.util.*;
+class Grandfather{
+    final void gen1(){
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather{
+    void gen2(){
+        System.out.println("Gold");
+    }
+}
+class Son extends Father{
+    void gen3(){
+        System.out.println("Diamond");
+    }
+}
+class Mother extends Father{
+    void gen21(){
+        System.out.println("Cash");
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        System.out.println("Hybrid Inheritance:");
+        System.out.println("Grandfather Properties:");
+        Grandfather g = new Grandfather();
+        g.gen1();
+        System.out.println("Father Properties:");
+        Father f = new Father();
+        f.gen1();
+        f.gen2();
+        Son s = new Son();
+        System.out.println("Son Properties:");
+        s.gen1();
+        s.gen2();
+        s.gen3();
+        System.out.println("Mother Properties:");
+        Mother m = new Mother();
+        m.gen2();
+        m.gen21();
+        m.gen1();
+        
+    }
+}
+OUTPUT:
+the class that are inherited from the gen1() is not printed.
+7.FINAL KEYWORD/VARIABLE:
+import java.util.*;
+class Grandfather{
+    void gen1(){
+        System.out.println("Silver");
+    }
+}
+class Father extends Grandfather{
+    void gen2(){
+        System.out.println("Gold");
+    }
+}
+class Son extends Father{
+    void gen3(){
+        System.out.println("Diamond");
+    }
+}
+class Mother extends Father{
+    void gen21(){
+        System.out.println("Cash");
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        final int a = 10;
+        a = 20;
+        System.out.println(a);
+        
+    }
+}
+OUTPUT:
+ error: cannot assign a value to final variable a
+        a = 20;
