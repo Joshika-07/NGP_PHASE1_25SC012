@@ -313,3 +313,27 @@ class Main
         System.out.println("Balance after withdraw "+obj.getBalance());
     }
 }
+9.import java.util.*;
+class A{
+    A(){
+        System.out.println("Class A is working");
+    }
+}
+class B extends A{
+    int a =15;
+    B(){
+        super();
+        System.out.println("Sub Class constructor");
+    }
+    void display(){
+        super.display();
+        System.out.println("Sub class display method");
+        System.out.println("Super Class Variable:" + super.a);
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        B obj = new B();
+        obj.display();
+    }
+}
