@@ -293,3 +293,51 @@ class Main{
         
     }
 }
+8.INTERFACE:
+import java.util.*;
+interface Camera{
+    void photo();
+}
+interface Music{
+    void playsongs();
+}
+class Vivo implements Camera,Music{
+    public void photo(){
+        System.out.println("Clarity is goood");
+    }
+    public void playsongs(){
+        System.out.println("sound is clear without noise");
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        Vivo obj = new Vivo();
+        obj.photo();
+        obj.playsongs();
+    }
+}
+9.import java.util.*;
+interface Payment{
+    void pay(double amount);
+}
+class Googlepay implements Payment{
+    public void pay(double amount){
+        System.out.println("Payment using GooglePay");
+        System.out.println("Amount Paid " + amount);
+    }
+}
+class Creditcard implements Payment{
+    public void pay(double amount){
+        System.out.println("Payment using CreditCard");
+        System.out.println("Amount Paid " + amount);
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        double amount = sc.nextDouble();
+        
+        
+    }
+}
