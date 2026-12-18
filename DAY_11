@@ -268,3 +268,28 @@ class Main{
     tt.calculateArea();
  }
 }
+
+7.ABSTRACT METHOD:
+import java.util.*;
+abstract class Vehicle{
+    abstract void start();
+}
+class Car extends Vehicle{
+    void start(){
+        System.out.println("Car starts by using key");
+    }
+}
+class Bike extends Vehicle{
+    void start(){
+        System.out.println("Bike starts by using self start");
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        Car obj1 = new Car();
+        obj1.start();
+        Bike obj2 = new Bike();
+        obj2.start();
+        
+    }
+}
