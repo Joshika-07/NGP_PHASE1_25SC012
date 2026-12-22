@@ -590,3 +590,256 @@ public class Main {
 1 2 -1 -5
 //OUTPUT
 1 -1 2 -5
+
+
+
+
+MIRUTHULA T 25SC022
+9:55 AM (1 minute ago)
+to me
+
+JAVA COLLECTION FRAMEWORK – VECTOR
+ 1. Introduction
+
+Vector is a class in Java Collection Framework used to store multiple elements in a single variable.
+
+-> Vector is a dynamic array.
+-> It maintains insertion order.
+-> It allows duplicate elements.
+-> It allows null values.
+-> It is synchronized (Thread-safe).
+-> It belongs to the java.util package.
+
+Syntax:
+import java.util.*;
+Vector<Integer> v = new Vector<>();
+
+2. ADDING ELEMENTS
+1. add()
+Adds an element at the end of the Vector.
+
+Syntax:
+v.add(element);
+
+Example:
+v.add(10);
+v.add(20);
+Output: [10, 20]
+
+ 2. add(index, element)
+Adds an element at the specified index.
+
+Syntax:
+v.add(index, element);
+
+Example:
+v.add(1, 50);
+Output: [10, 50, 20]
+
+3. addElement()
+Adds an element at the end of the Vector. It is a Vector-specific method.
+
+Syntax:
+v.addElement(element);
+
+Example:
+v.addElement(30);
+
+3. REMOVING ELEMENTS
+ 4. remove()
+ Removes an element using its index.
+
+Syntax:
+v.remove(index);
+
+Example:
+v.remove(1);
+
+ 5. removeElement()
+ Removes the first occurrence of the specified element.
+
+Syntax:
+v.removeElement(element);
+
+Example:
+v.removeElement(20);
+
+ 6. removeAllElements()
+ Removes all elements from the Vector.
+
+Syntax:
+v.removeAllElements();
+
+ 7. clear()
+ Removes all elements from the Vector.
+
+Syntax:
+v.clear();
+
+ 4. ACCESSING ELEMENTS
+  8. get()
+ Returns the element at the specified index.
+
+Syntax:
+v.get(index);
+
+Example:
+System.out.println(v.get(0));
+
+
+9. firstElement()
+ Returns the first element in the Vector.
+
+Syntax:
+v.firstElement();
+
+10. lastElement()
+ Returns the last element in the Vector.
+
+Syntax:
+v.lastElement();
+
+5. UPDATING ELEMENTS
+11. set()
+ Replaces the existing element at the specified index.
+
+Syntax:
+v.set(index, newElement);
+
+Example:
+v.set(1, 100);
+
+12. setElementAt()
+ Replaces the element at the specified index. It is a Vector-specific method.
+
+Syntax:
+v.setElementAt(element, index);
+
+Example:
+v.setElementAt(200, 1);
+
+6. SEARCHING ELEMENTS
+13. contains()
+ Checks whether the specified element is present. Returns true or false.
+
+Syntax:
+v.contains(element);
+
+14. indexOf()
+ Returns the index of the first occurrence of the specified element. Returns -1 if not found.
+
+Syntax:
+v.indexOf(element);
+
+15. lastIndexOf()
+ Returns the index of the last occurrence of the specified element. Returns -1 if not found.
+
+Syntax:
+v.lastIndexOf(element);
+
+7. SIZE AND CAPACITY
+
+16. size()
+ Returns the number of elements present in the Vector.
+
+Syntax:
+v.size();
+
+17. capacity()
+ Returns the current storage capacity of the Vector.
+
+Syntax:
+v.capacity();
+
+18. isEmpty()
+ Checks whether the Vector is empty. Returns true or false.
+
+Syntax:
+v.isEmpty();
+
+19. ensureCapacity()
+ Ensures that the Vector has at least the specified storage capacity.
+
+Syntax:
+v.ensureCapacity(20);
+
+20. trimToSize()
+ Reduces the Vector capacity to match its current size.
+
+Syntax:
+v.trimToSize();
+
+8. SORTING AND REVERSING
+These methods belong to the Collections class.
+
+21. Collections.sort()
+ Sorts the Vector in ascending order.
+
+Syntax:
+Collections.sort(v);
+
+22. Collections.reverse()
+ Reverses the order of elements in the Vector.
+
+Syntax:
+Collections.reverse(v);
+
+23. Collections.max()
+ Returns the maximum element in the Vector.
+
+Syntax:
+Collections.max(v);
+
+24. Collections.min()
+ Returns the minimum element in the Vector.
+
+Syntax:
+Collections.min(v);
+
+ 9. IMPORTANT DIFFERENCES
+ size() vs capacity()
+-> size() – Number of elements currently present.
+-> capacity() – Total number of elements that can be stored before the Vector needs to grow.
+
+remove() vs removeElement()
+-> remove(index) – Removes an element using its index.
+-> removeElement(value) – Removes an element using its value.
+
+ArrayList vs Vector
+-> ArrayList – Not synchronized.
+-> Vector – Synchronized.
+-> ArrayList – Generally faster in single-threaded programs.
+-> Vector – Generally slower due to synchronization.
+
+10. SIMPLE VECTOR PROGRAM
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Vector<Integer> v = new Vector<>();
+        v.add(10);
+        v.add(20);
+        v.add(30);
+        v.add(40);
+        System.out.println("Vector: " + v);
+        System.out.println("Size: " + v.size());
+        System.out.println("Element: " + v.get(1));
+        System.out.println("Contains: " + v.contains(20));
+        v.set(1, 50);
+        System.out.println("Updated: " + v);
+        v.remove(0);
+        System.out.println("After Removal: " + v);
+        Collections.sort(v);
+        System.out.println("Sorted: " + v);
+        Collections.reverse(v);
+        System.out.println("Reversed: " + v);
+    }
+}
+Output:
+Vector: [10, 20, 30, 40]
+Size: 4
+Element: 20
+Contains: true
+Updated: [10, 50, 30, 40]
+After Removal: [50, 30, 40]
+Sorted: [30, 40, 50]
+Reversed: [50, 40, 30]
