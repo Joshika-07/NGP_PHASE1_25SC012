@@ -266,6 +266,7 @@ lhs.add(20);
 lhs.add(30);
 
 Iterator<Integer> it = lhs.iterator();
+
 PROGRAM:
 import java.util.*;
 public class Main{
@@ -459,6 +460,8 @@ ts.add(20);
 ts.add(30);
 ts.add(40);
 ts.subSet(10, 30);
+
+
 PROGRAM:
 import java.util.*;
 public class Main{
@@ -482,5 +485,17 @@ public class Main{
         System.out.println("poll last: " + ts.pollLast());
         System.out.println(ts);
         System.out.println("Subset of 10 and 30: " + ts.subSet(10,30));
+        TreeSet<Integer> ts2 = new TreeSet<>();
+        ts2.add(15);
+        ts2.add(25);
+        ts2.add(35);
+        ts.addAll(ts2);
+        System.out.println("combined: " + ts);
+        ts.retainAll(ts2);
+        System.out.println("common: " + ts);
+        Iterator <Integer> it = ts.iterator();
+        while(it.hasNext()){
+            System.out.println(it.next());
+        }
     }
 }
