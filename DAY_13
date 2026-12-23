@@ -613,3 +613,123 @@ public class Main
         System.out.println(q);
     }
 }
+
+
+import java.util.*;
+class Main
+{
+    public static void main (String[] args)
+    {
+        PriorityQueue<Integer> q = new PriorityQueue<>();
+        q.add(30);
+        q.add(10);
+        q.add(20);
+        System.out.println("1. add() : "+q);
+        q.offer(40);
+        q.offer(50);
+        System.out.println("2. offer() : "+q);
+        System.out.println("3. peek() : "+q.peek());
+        System.out.println("4. element() : "+q.element());
+        System.out.println("5. poll() : "+q.poll());
+        q.remove(10);
+        System.out.println("6. remove() : "+q);
+        System.out.println("7. size() : "+q.size());
+        System.out.println("8. isEmpty() : "+q.isEmpty());
+        System.out.println("9. contains() : "+q.contains(50));
+        q.clear();
+        System.out.println("10. clear() : "+q);
+        q.add(10);
+        q.add(20);
+        q.add(30);
+        PriorityQueue<Integer> q2 = new PriorityQueue<>();
+        q2.add(5);
+        q2.add(60);
+        q.addAll(q2);
+        System.out.println("11. addAll() : "+q);
+        q.removeAll(q2);
+        System.out.println("12. removeAll() : "+q);
+        q.add(100);
+        q.add(200);
+        q2.add(900);
+        q2.add(200);
+        q.retainAll(q2);
+        System.out.println("13. retainAll() : "+q);
+        System.out.println("14. comparator() : "+q.comparator());
+        q.add(500);
+        q.add(600);
+        Iterator<Integer> it = q.iterator();
+        while(it.hasNext())
+        {
+            System.out.println("15. iterator() : "+it.next());
+        }
+        Object[] arr = q.toArray();
+        System.out.println("16. array[] : "+Arrays.toString(arr));
+    }
+}
+
+9.DEQUE:
+import java.util.*;
+class Main {
+    public static void main(String[] args)
+    {
+        ArrayDeque<Integer> dq1 = new ArrayDeque<>();
+        dq1.add(10);
+        dq1.addLast(20);
+        dq1.add(30);
+        System.out.println("1. add() / addLast() : " + dq1);
+        ArrayDeque<Integer> dq2 = new ArrayDeque<>();
+        dq2.add(10);
+        dq2.add(20);
+        dq2.addFirst(5);
+        System.out.println("2. addFirst() : " + dq2);
+        ArrayDeque<Integer> dq3 = new ArrayDeque<>();
+        dq3.offer(20);
+        dq3.offerFirst(10);
+        dq3.offerLast(30);
+        System.out.println("3. offer() / offerFirst() / offerLast() : " + dq3);
+        ArrayDeque<Integer> dq4 = new ArrayDeque<>();
+        dq4.add(10);
+        dq4.add(20);
+        dq4.add(30);
+        System.out.println("4. peek() : " + dq4.peek() + " | peekFirst() : " + dq4.peekFirst());
+        System.out.println("5. peekLast() : " + dq4.peekLast());
+        ArrayDeque<Integer> dq6 = new ArrayDeque<>();
+        dq6.add(10);
+        dq6.add(20);
+        dq6.add(30);
+        System.out.println("6. poll() : " + dq6.poll() + " | Remaining : " + dq6);
+        ArrayDeque<Integer> dq7 = new ArrayDeque<>();
+        dq7.add(10);
+        dq7.add(20);
+        dq7.add(30);
+        System.out.println("7. pollLast() : " + dq7.pollLast() + " | Remaining : " + dq7);
+        ArrayDeque<Integer> dq8 = new ArrayDeque<>();
+        dq8.add(10);
+        dq8.add(20);
+        dq8.add(30);
+        dq8.removeFirst();
+        dq8.removeLast();
+        System.out.println("8. removeFirst() & removeLast() : " + dq8);
+        ArrayDeque<Integer> dq9 = new ArrayDeque<>();
+        dq9.push(10);
+        dq9.push(20);
+        dq9.push(30);
+        System.out.println("9. pop() : " + dq9.pop() + " | Remaining : " + dq9);
+        ArrayDeque<Integer> dq10 = new ArrayDeque<>();
+        dq10.add(10);
+        dq10.add(20);
+        System.out.println("10. contains(20) : " + dq10.contains(20));
+        System.out.println("11. size() : " + dq10.size() + " | isEmpty() : " + dq10.isEmpty());
+        dq10.clear();
+        System.out.println("12. clear() : " + dq10);
+        ArrayDeque<Integer> dq13 = new ArrayDeque<>();
+        dq13.add(10);
+        dq13.add(20);
+        dq13.add(30);
+        System.out.print("13. descendingIterator() : ");
+        Iterator<Integer> it = dq13.descendingIterator();
+        while (it.hasNext()) {
+            System.out.print(it.next() + " ");
+        }
+    }
+}
