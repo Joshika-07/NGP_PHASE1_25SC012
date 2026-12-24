@@ -148,3 +148,33 @@ public class Main {
 
     }
 }
+8.import java.util.*;
+public class Main {
+    static int sum(int n){
+        if(n==0){
+            return 0;
+        }
+        int digit = n % 10;
+        return (digit*digit) + sum(n/10);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        System.out.println("Path power total: " + sum(n));
+    }
+}
+9.import java.util.*;
+public class Main {
+    static void reverse(String s,int n){
+        if(n<0){
+            return;
+        }
+        System.out.println(s.charAt(n));
+        reverse(s,n-1);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.next();
+        reverse(s,s.length()-1);
+    }
+}
