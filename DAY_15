@@ -1,0 +1,90 @@
+1.SUM OF ELEMENTS USING RECURSION:
+import java.util.*;
+class Main{
+    static int sum(int arr[],int n){
+        if(n==0)
+        return 0;
+        return arr[n-1]+sum(arr,n-1);
+    }
+public static void main (String[] args) {
+    Scanner sc = new Scanner(System.in);
+    int n = sc.nextInt();
+    int arr[] = new int[n];
+    for(int i = 0;i<n;i++){
+        arr[i] = sc.nextInt();
+    }
+    int s = sum(arr,n);
+    System.out.print("Sum of elements: " + s);
+}   
+}
+2.GREATER ELEMENT:
+import java.util.*;
+class Main {
+	static int max(int arr[],int n) {
+		if(n==1)
+	    return arr[0];
+	    int res = max(arr,n-1);
+	    if(arr[n-1]>res)
+	    return arr[n-1];
+	    return res;
+	}
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);
+		int n = sc.nextInt();
+		int arr[] = new int[n];
+		for(int i = 0; i<n; i++) {
+			arr[i] = sc.nextInt();
+		}
+		int s = max(arr,n);
+		System.out.print("Greatest element: " + s);
+	}
+}
+3.REVERSING THE ARRAY:
+import java.util.*;
+class Main {
+	static void rev(int arr[],int st,int e) {
+		 if(st>=e)
+		    return;
+		 int temp = arr[st];
+		 arr[st] = arr[e];
+		 arr[e] = temp;
+		 rev(arr,st+1,e-1);
+	}
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in);                      
+		int n = sc.nextInt();
+		int arr[] = new int[n];
+		for(int i = 0; i<n; i++) {
+			arr[i] = sc.nextInt();
+		}
+		rev(arr,0,n-1);
+		for(int i :arr)
+		System.out.print(i+ " ");
+	}
+}
+4.MOST CONSECUTIVE ZEROS:
+import java.util.*;
+class Main {
+	static int cons(int arr[],int n,int m,int fm) {
+		if(n==arr.length)
+			return fm;
+		if(arr[n]==0) {
+			m++;
+			if(m>fm)
+				fm = m;
+		}
+		else
+			m =0;
+		return cons(arr,n+1,m,fm);
+	}
+	public static void main (String[] args) {
+		Scanner sc = new Scanner(System.in); 
+		int n = sc.nextInt();
+		int arr[] = new int[n];
+		for(int i = 0; i<n; i++) {
+			arr[i] = sc.nextInt();
+		}
+		int res = cons(arr,0,0,0);
+		System.out.print("ZEROS: " + res);
+	}
+}
