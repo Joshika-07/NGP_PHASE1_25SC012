@@ -274,7 +274,7 @@ class Main{
                     break;
                 case 4:
                     return;
-                case 5:
+                default:
                     System.out.println("Invalid Choice");
             }
         }
