@@ -1,0 +1,125 @@
+1.QUEUE USING LINKEDLIST:
+import java.util.*;
+class Node{
+    int data;
+    Node next;
+    Node(int d){
+        this.data = d;
+        this.next = null;
+    }
+}
+class Queue{
+    Node rear,front;
+    Queue(){
+        this.rear = null;
+        this.front = null;
+    }
+    void enqueue(int d){
+        Node n = new Node(d);
+        if(rear==null){
+            front = n;
+            rear = n;
+        }
+        else{
+          rear.next = n;
+          rear = n;
+        }
+        System.out.println("Element Inserted: " + rear.data + " ");
+    }
+    void dequeue(){
+        if(front==null){
+            System.out.println("Queue is Empty");
+            return;
+        }
+        System.out.println("Element Removed: " + front.data + " ");
+        front = front.next;
+    }
+    void display(){
+        if(front==null){
+            System.out.println("Queue is Empty");
+            return;
+        }
+        Node temp = front;
+        while(temp!=null){
+            System.out.println(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Queue q = new Queue();
+        while(true){
+            System.out.println("1.Enqueue");
+            System.out.println("2.Dequeue");
+            System.out.println("3.Display");
+            System.out.println("4.Exit");
+            System.out.println("Enter The Choice: ");
+            int c = sc.nextInt();
+            switch(c){
+                case 1:
+                    System.out.println("Enter The Element: ");
+                    int d = sc.nextInt();
+                    q.enqueue(d);
+                    break;
+                case 2:
+                    q.dequeue();
+                    break;
+                case 3:
+                    q.display();
+                    break;
+                case 4:
+                    return;
+                default:
+                    System.out.println("Invalid Choice");
+            }
+        }
+    }
+}
+2.REVERSING A STRING USING STACK:
+import java.util.*;
+class Stack{
+    char arr[];
+    int top;
+    int n;
+    Stack(int size){
+        this.n = size;
+        arr = new char[n];
+        this.top = -1;
+    }
+    void push(char ch){
+        if(top==n-1){
+           System.out.println("Stack Overflow");
+           return;
+        }
+        else{
+            arr[++top] = ch;
+        }
+    }
+    char pop(){
+        if(top==-1){
+            System.out.println("Stack is Empty");
+            return '\0';
+        }
+        return arr[top--];
+        
+    }
+    void display(){
+        for(int i = top;i>=0;i--){
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+class Main{
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String s = sc.nextLine();
+        Stack st = new Stack(s.length());
+        for(int i = 0;i<s.length();i++)
+        st.push(s.charAt(i));
+        while(st.top!=-1)
+        System.out.print(st.pop());
+        
+    }
+}
